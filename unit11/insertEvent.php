@@ -118,8 +118,8 @@ if (!empty($_POST["website"])) {
                 name,
                 description,
                 presenter,
-                events_date,
-                events_time,
+                event_date,
+                event_time,
                 date_inserted,
                 date_updated
             )

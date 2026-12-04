@@ -87,3 +87,5 @@ unit11/includes/dbConnect-local.php
 unit12/includes/dbConnect-local.php
 .gitignore
 unit12/includes/dbConnect.php
+MyLibrary/includes/dbConnect-local.php
+MyLibrary/includes/dbConnect.php

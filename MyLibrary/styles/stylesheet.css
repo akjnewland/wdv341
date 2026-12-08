@@ -1,0 +1,150 @@
+* {
+  box-sizing: border-box;
+  margin:0;
+  padding:0;
+}
+
+.bg-blur {
+  background: #000000 url(images/bookshelf.jpg) center / cover no-repeat;
+  filter: blur(5px);
+  -webkit-filter: blur(5px);
+  position:fixed;
+  inset:0;
+  z-index: -1;
+  height:100vh;
+}
+
+header {
+  margin-bottom:1em;
+  color:antiquewhite;
+  text-align: center;
+  background: #774E37 url(images/woodgrain.webp) center / cover no-repeat;
+}
+
+.header-text {
+  background-color: #000000a4;
+  padding:1em;
+}
+
+.center-box {
+  background-color: rgba(0, 0, 0, 0.603);
+  border:2px solid black;
+  color:antiquewhite;
+  margin:2em auto;
+  width:45%;
+  padding:1em;
+  text-align: center;
+  display:flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.center-box h2 {
+  margin-bottom:1em;
+}
+
+form {
+  display:flex;
+  flex-flow: column wrap;
+  padding:1em;
+  font-size:1.2em;
+}
+
+label {
+  margin:0.5em;
+}
+
+form input {
+  background-color: unset;
+  border:none;
+  border-bottom:2px solid black;
+  padding:0.5em;
+  margin-bottom:1em;
+}
+
+form p {
+  font-size:0.7em;
+  font-style:italic;
+  color:rgb(227, 211, 190);
+  margin-bottom:1em;
+}
+
+input::placeholder {
+  color:antiquewhite;
+}
+
+input:focus {
+  outline:none;
+  border-color: #18453b;
+}
+
+input[type=date] {
+  color:antiquewhite;
+}
+
+#loginBtn {
+  border-radius:12px;
+  background-color: #18453b;
+  font-size:0.9em;
+  font-weight: bold;
+  padding:0.5em;
+  margin:1em;
+  width:40%;
+  text-align: center;
+  align-self: center;
+}
+
+#signupBtn {
+  border-radius:12px;
+  background-color: #18453b;
+  font-size:0.9em;
+  font-weight: bold;
+  padding:0.5em;
+  margin:1em;
+  width:40%;
+  text-align: center;
+  align-self: center;
+}
+
+hr {
+  margin:2em;
+  color:#11302a;
+}
+
+.signup-box {
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  align-content: space-evenly;
+}
+
+#loginRedirect, #signupRedirect {
+  border-radius:12px;
+  background-color: #18453b;
+  font-size:1em;
+  font-weight: bold;
+  padding:0.5em;
+  margin:1em;
+  width:30%;
+  text-align: center;
+  color:black;
+  text-decoration: none;
+  border:2px outset #817f84;
+  align-self: center;
+}
+
+footer {
+  position:relative;
+  bottom:0;
+  left:0;
+  right:0;
+  background: #774E37 url(images/woodgrain.webp) center / cover no-repeat;
+}
+
+footer p {
+  background-color: #000000a4;
+  padding:1em;
+  color:antiquewhite;
+  text-align: center;
+  font-style: italic;
+}

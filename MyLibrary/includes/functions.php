@@ -2,19 +2,18 @@
 $username = trim($_POST["username"] ?? "");
 $pwd = $_POST["pwd"] ?? "";
 
-
+// login function
 function authenticate($pdo, $username, $pwd, $connectionSuccess){
   $errors = [];   
   if(isset($_POST['loginForm'])){
     if (!isset($_POST["token"]) || !isset($_SESSION["token"]) || !hash_equals($_SESSION["token"], $_POST["token"])){
       unset($_SESSION["token"]);
       $_SESSION["token"] = bin2hex(random_bytes(32));
-      $errors[] = "Session has expired. Please login again.";
       header("Location: http://localhost/WDV341/MyLibrary/login.php");
     // header("Location: http://www.austinnewland.org/wdv341/login.php");
       exit();
     }    
-    
+        
     if($username === ""){
         $errors[] = "Please enter your username.";
       } elseif (!preg_match('/^[a-zA-Z0-9_]+$/', $username)){
@@ -42,9 +41,7 @@ function authenticate($pdo, $username, $pwd, $connectionSuccess){
                 
           if($user && password_verify($pwd, $user["password"])){
             session_regenerate_id(true);
-            $_SESSION["id"] = $user["id"];
-            $_SESSION["username"] = $user["username"];
-            $_SESSION["name"] = $user["name"];
+            $_SESSION["user"] = $user;
             header("Location: http://localhost/WDV341/MyLibrary/collection.php");
             // header("Location: http://www.austinnewland.org/wdv341/collection.php");
             exit;
@@ -63,6 +60,7 @@ function authenticate($pdo, $username, $pwd, $connectionSuccess){
   return $errors;
 }
 
+// logout function
 function logout() {
 $_SESSION = array();
 

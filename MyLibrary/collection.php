@@ -3,12 +3,37 @@ session_start();
 
 require_once("includes/dbConnect-local.php"); 
 require("includes/functions.php");
+require("classes/Books.php");
 
-if(!$_SESSION["username"]){
+isset(!$_SESSION["user"]){
   header("Location: http://localhost/WDV341/MyLibrary/login.php");
   // header("Location: http://www.austinnewland.org/wdv341/login.php");
   exit;
 }
+
+$title = trim($_POST['bookTitle'] ?? "");
+$author = trim($_POST['bookAuthor'] ?? "");
+$genre = trim($_POST['bookGenre'] ?? "");
+$publication_year = trim($_POST['publication_year'] ?? "");
+$notes = trim($_POST['bookNotes'] ?? "");
+$message = "";
+
+$book = new Book();
+$book->title = $title;
+$book->author = $author;
+$book->genre = $genre;
+$book->pubYear = $pubYear;
+$book->notes = $notes;
+
+if ($_SERVER["REQUEST_METHOD"] === "POST"){
+  $book->addBook($user_id, $title, $author, $genre, $publication_year, $note);
+}
+
+// same pattern for update
+
+//pass id into deleteBook function
+// $book->deleteBook(id);
+
 
 ?>
 <!DOCTYPE html>
@@ -32,7 +57,8 @@ if(!$_SESSION["username"]){
       <h1>MyLibrary</h1>
       </div>
       <div>
-      <!-- name of user <?php  ?> -->
+      <!-- Name of user logged in -->
+      <?= htmlspecialchars($_SESSION['user']['name'] ?? "")  ?>
       <a href="includes/helpers.php" id="logoutRedirect" name="logoutBtn">Logout</a>
       </div>
     </div>
@@ -42,13 +68,14 @@ if(!$_SESSION["username"]){
 
   <!-- Book Dialog Box -->
   <div class="addBookDialog">
-    <form class="newBookForm" id="newBookForm">
+    <form class="newBookForm" id="newBookForm" action="" method="POST">
       <div class="leftVLine"></div>
       <div class="leftVLine2"></div>
       <div class="leftVLine3"></div>
       <div class="leftPage">
       <label for="bookTitle">Title</label>
-      <input type="text" name="bookTitle" id="bookTitle">
+      <input type="text" name="bookTitle" id="bookTitle" required>
+      
 
       <label for="bookAuthor">Author</label>
       <input type="text" name="bookAuthor" id="bookAuthor">
@@ -56,8 +83,8 @@ if(!$_SESSION["username"]){
       <label for="bookGenre">Genre</label>
       <input type="text" name="bookGenre" id="bookGenre">
 
-      <label for="pubYear">Publication Year</label>
-      <input type="num" name="pubYear" id="pubYear" min="1000" max="<?php date('Y')?>" step="1">
+      <label for="publication_year">Publication Year</label>
+      <input type="number" name="publication_year" id="publication_year" min="1000" max="<?=date('Y')?>" step="1">
       </div>
 
       <div class="vLine"></div>
@@ -69,6 +96,7 @@ if(!$_SESSION["username"]){
         </div>
       
         <div class="saveBtnPosition">
+          <span class="errs"><?php if($message !== ""){echo $message;}?></span>
           <button type="submit" id="saveNewBookBtn">Save</button>
         </div>
         <button type="button" id="closeDialogBtn">X</button>

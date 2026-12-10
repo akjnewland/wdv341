@@ -1,5 +1,3 @@
-// Add new book dialog
-
 const bookDialog = document.querySelector('.addBookDialog');
 
 // Open btn
@@ -17,3 +15,14 @@ document.getElementById("newBookForm").addEventListener("submit", (e) => {
 document.getElementById("closeDialogBtn").addEventListener("click", () => {
   bookDialog.style.display = "none";
 })
+
+// Date
+function updateCurrYear() {
+  const footerYear = document.querySelector('footer p');
+  const d = new Date();
+  const dateStr = footerYear.textContent;
+  let currYear = dateStr.replace('YYYY', d.getFullYear())
+  footerYear.textContent = currYear;
+}
+
+updateCurrYear();

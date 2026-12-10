@@ -8,10 +8,10 @@ class Book {
   public $notes;
 
 
-function addBook() {
+function addBook(PDO $db) {
   $message = "";
 
-  if($title === ""){
+  if($this->title === ""){
     return $message = 'Please enter a title.';
   } else {
     try {
@@ -36,8 +36,11 @@ function addBook() {
       NOW()
       )";
 
-      $stmt = $pdo->prepare($sql);
+      if($this->publication_year === ""){
+        $this->publication_year = NULL;
+      }
 
+      $stmt = $db->prepare($sql);
       $user = $_SESSION['user'];
       $stmt->bindParam(":user_id", $user['id']);
       $stmt->bindParam(":title", $this->title);
@@ -48,7 +51,7 @@ function addBook() {
       $stmt->execute();
       } catch (Exception $e){
         error_log($e->getMessage());
-        $message = 'Book could not be submitted to collection. Please try again.';
+        return $message = 'Book could not be submitted to collection. Please try again.';
       }
     }
   }

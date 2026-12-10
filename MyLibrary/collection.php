@@ -37,10 +37,8 @@ if(!$_SESSION["username"]){
       </div>
     </div>
   </header>
-  
-  <div id="collection-display">
-
-  </div>
+  <main>
+  <div id="collection-display"></div>
 
   <!-- Book Dialog Box -->
   <div class="addBookDialog">
@@ -81,7 +79,7 @@ if(!$_SESSION["username"]){
     </form>
   </div>
 
-
+  </main>
   <footer>
     <p>© YYYY Austin Newland. All Rights Reserved.</p>
   </footer>

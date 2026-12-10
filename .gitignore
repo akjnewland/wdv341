@@ -91,3 +91,5 @@ MyLibrary/includes/dbConnect-local.php
 MyLibrary/includes/dbConnect.php
 MyLibrary/styles/images/bookshelf.jpg
 MyLibrary/styles/images/woodgrain.webp
+MyLibrary/layout.html
+MyLibrary/projectNotes.html

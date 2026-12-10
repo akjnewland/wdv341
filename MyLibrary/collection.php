@@ -3,9 +3,9 @@ session_start();
 
 require_once("includes/dbConnect-local.php"); 
 require("includes/functions.php");
-require("classes/Books.php");
+require("classes/Book.php");
 
-isset(!$_SESSION["user"]){
+if (isset($_SESSION["user"])){
   header("Location: http://localhost/WDV341/MyLibrary/login.php");
   // header("Location: http://www.austinnewland.org/wdv341/login.php");
   exit;
@@ -22,11 +22,12 @@ $book = new Book();
 $book->title = $title;
 $book->author = $author;
 $book->genre = $genre;
-$book->pubYear = $pubYear;
+$book->publication_year = $publication_year;
 $book->notes = $notes;
+$book->user_id = $_SESSION['user']['id'];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST"){
-  $book->addBook($user_id, $title, $author, $genre, $publication_year, $note);
+  $book->addBook($pdo);
 }
 
 // same pattern for update

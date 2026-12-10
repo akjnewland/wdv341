@@ -60,6 +60,7 @@ form input {
   border-bottom:2px solid black;
   padding:0.5em;
   margin-bottom:1em;
+  color:antiquewhite;
 }
 
 form p {
@@ -76,6 +77,7 @@ input::placeholder {
 input:focus {
   outline:none;
   border-color: #18453b;
+  color:antiquewhite;
 }
 
 input[type=date] {

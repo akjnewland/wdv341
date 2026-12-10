@@ -1,0 +1,259 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+.libre-baskerville {
+  font-family: "Libre Baskerville", serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.eb-garamond {
+  font-family: "EB Garamond", serif;
+  font-optical-sizing: auto;
+  font-weight:400;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  display:flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.bg-blur {
+  background: #000000 url(images/bookshelf.jpg) center / cover no-repeat;
+  filter: blur(5px);
+  -webkit-filter: blur(5px);
+  position:fixed;
+  inset:0;
+  z-index: -1;
+  height:100vh;
+}
+
+header {
+  margin-bottom:1em;
+  color:antiquewhite;
+  text-align: center;
+  background: #774E37 url(images/woodgrain.webp) center / cover no-repeat;
+}
+
+.header-contents {
+  background-color: #000000a4;
+  padding:1em;
+  display:flex;
+  justify-content: space-between;
+}
+
+#logoutRedirect {
+  border-radius:12px;
+  background-color: #18453b;
+  font-size:1em;
+  font-weight: bold;
+  padding:0.5em;
+  text-align: center;
+  color:black;
+  text-decoration: none;
+  border:2px outset #817f84;
+}
+
+.bookBtns {
+  border-radius:12px;
+  background-color: #5d89ba;
+  font-size:1em;
+  font-weight: bold;
+  padding:0.5em;
+  text-align: center;
+  color:black;
+  text-decoration: none;
+  border:2px outset #5b92e5;
+}
+
+.addBookDialog {
+  display: none; 
+  position: fixed; 
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%; 
+  height: 100%; 
+  overflow: auto; /* Enable scroll if needed */
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+.newBookForm {
+  display:flex;
+  position:relative;
+  background-color: #F5F5F0;
+  margin: 15% auto; /* 15% from the top and centered */
+  padding: 1.2em;
+  border: 1px solid #888;
+  width: min(60%);
+  min-height:20em;
+  font-family:"Libre Baskerville", serif; ;
+}
+
+.newBookForm input {
+  width:40%;
+  border:none;
+  border-bottom:1.5px solid black;
+  background-color: unset;
+  margin-bottom:1em;
+}
+
+.newBookForm textarea {
+  border:none;
+  background-color: unset;
+  width:100%;
+  margin-top:1em;
+  font-family:"EB Garamond", serif;
+  resize:none;
+}
+
+.newBookForm textarea:focus {
+  outline:none;
+  resize:vertical;
+}
+
+.newBookForm label {
+  margin:1em;
+}
+
+.leftPage {
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  text-align: center;
+  align-items: center;
+}
+
+.rightPage {
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  text-align: center;
+  align-items: center;
+  justify-content: space-between;
+  width:100%;
+}
+
+.vLine {
+  border-left:2px solid #939390;
+  height:100%;
+  position:absolute;
+  left: 50%;
+  margin-left: -3px;
+  top: 0;
+  box-shadow: 2px 2px 8px #656563;
+}
+
+.leftVLine {
+  border-left:2px solid #a3a38f;
+  height:100%;
+  position:absolute;
+  left: 1.5em;
+  top: 0;
+}
+
+.leftVLine2 {
+  border-left:2px solid #a3a38f;
+  height:100%;
+  position:absolute;
+  left: 1em;
+  top: 0;
+  box-shadow: 1px 1px 8px #a3a38f;
+}
+
+.leftVLine3 {
+  border-left:2px solid #a3a38f;
+  height:100%;
+  position:absolute;
+  left: .5em;
+  top: 0;
+  box-shadow: 1px 1px 8px #a3a38f;
+}
+
+.rightVLine {
+  border-left:2px solid #a3a38f;
+  height:100%;
+  position:absolute;
+  right: 1.5em;
+  top: 0;
+}
+
+.rightVLine2 {
+  border-left:2px solid #a3a38f;
+  height:100%;
+  position:absolute;
+  right: 1em;
+  top: 0;
+  box-shadow: 1px 1px 8px #a3a38f;
+}
+
+.rightVLine3 {
+  border-left:2px solid #a3a38f;
+  height:100%;
+  position:absolute;
+  right:.5em;
+  top: 0;
+  box-shadow: 1px 1px 8px #a3a38f;
+}
+
+.saveBtnPosition {
+  display:flex;
+  align-self: flex-end;
+  padding-right:1em;
+}
+
+#saveNewBookBtn {
+  color: black;
+  font-family: cursive;
+  /* font-weight: bold; */
+  background-color: #F5F5F0;
+  font-size:1.3em;
+  padding:.5em 1em;
+  border:none;
+  /* border:2px outset #817f84; */
+}
+
+#saveNewBookBtn:hover,
+#saveNewBookBtn:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#closeDialogBtn {
+  position:absolute;
+  top:0;
+  right:3.5%;
+  font-size:1.2em;
+  background-color: #F5F5F0;
+  border:none;
+  font-family:"Libre Baskerville", serif;
+  color:#000000;
+  font-weight: 500;
+}
+
+footer {
+  /* position:relative;
+  bottom:0;
+  left:0;
+  right:0; */
+  background: #774E37 url(images/woodgrain.webp) center / cover no-repeat;
+}
+
+footer p {
+  background-color: #000000a4;
+  padding:1em;
+  color:antiquewhite;
+  text-align: center;
+  font-style: italic;
+}

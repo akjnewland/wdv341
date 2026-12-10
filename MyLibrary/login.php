@@ -5,8 +5,9 @@ if (empty($_SESSION["token"])) {
   $_SESSION["token"] = bin2hex(random_bytes(32));
 }
 
-require("includes/functions.php");
-require_once("includes/dbConnect-local.php"); 
+require_once("./includes/dbConnect-local.php"); 
+require("./includes/functions.php");
+$errors = authenticate($pdo, $username, $pwd, $connectionSuccess);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -48,7 +49,15 @@ require_once("includes/dbConnect-local.php");
       <a href="signup.php" id="signupRedirect">Sign Up</a>
     </div> <!-- signup closer -->
 
-    <div class="errors-box"></div>
+    <?php 
+      if (!empty($errors)){
+        echo '<div class="errors-box">';
+        foreach($errors as $error){
+        echo '<p>' . htmlspecialchars($error) . '</p>';
+      }
+       echo '</div>';
+      }
+    ?>
   </div> <!-- center-box closer -->
 
   <footer>

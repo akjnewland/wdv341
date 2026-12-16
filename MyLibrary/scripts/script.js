@@ -1,23 +1,35 @@
 const bookDialog = document.querySelector('.addBookDialog');
+const footerP = document.querySelector('footer p');
 
 // Open btn
-document.getElementById("addBookBtn").addEventListener("click", () => {
+const addBookBtn = document.getElementById("addBookBtn");
+
+if(addBookBtn){
+addBookBtn.addEventListener("click", () => {
   bookDialog.style.display = "block";
-});
+})};
 
 // Save button
-document.getElementById("newBookForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  bookDialog.style.display = "none";
-});
+const newBookForm = document.getElementById("newBookForm");
+
+if (newBookForm){
+  newBookForm.addEventListener("submit", (e) => {
+  // e.preventDefault();
+  // bookDialog.style.display = "none";
+})};
 
 // X button
-document.getElementById("closeDialogBtn").addEventListener("click", () => {
+const closeDialogBtn = document.getElementById("closeDialogBtn");
+
+if(closeDialogBtn) {
+  closeDialogBtn.addEventListener("click", () => {
   bookDialog.style.display = "none";
-})
+})};
 
 // Date
 function updateCurrYear() {
+  if(!footerP) return;
+
   const footerYear = document.querySelector('footer p');
   const d = new Date();
   const dateStr = footerYear.textContent;

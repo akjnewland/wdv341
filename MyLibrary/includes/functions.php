@@ -6,8 +6,8 @@ $pwd = $_POST["pwd"] ?? "";
 function authenticate($pdo, $username, $pwd, $connectionSuccess){
   $errors = [];   
   if(isset($_POST['loginForm'])){
-    if (!isset($_POST["token"]) || !isset($_SESSION["token"]) || !hash_equals($_SESSION["token"], $_POST["token"])){
-      unset($_SESSION["token"]);
+    if (!isset($_POST["token"]) || !isset($_SESSION["token"]) || !hash_equals($_SESSION["token"], $_POST["token"])){ 
+    unset($_SESSION["token"]);
       $_SESSION["token"] = bin2hex(random_bytes(32));
       header("Location: http://localhost/WDV341/MyLibrary/login.php");
     // header("Location: http://www.austinnewland.org/wdv341/login.php");

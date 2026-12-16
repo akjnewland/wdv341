@@ -12,31 +12,71 @@ $name = trim($_POST['name'] ?? "");
 $email = trim($_POST["email"] ?? "");
 $username = trim($_POST["username"] ?? "");
 $pwd = trim($_POST["pwd"] ?? "");
-$hashedPassword = password_hash($pwd, PASSWORD_DEFAULT);
-$validPwd = password_verify($pwd, $hashedPassword);
-$errors = []; 
+$message = ""; 
 
-$signupSQL = "INSERT INTO users (name, email, username, password) VALUES ( :name, :email, :username, :password)";
 
-$stmt = $pdo->prepare($signupSQL);
-$stmt->execute([
-    ":name" => $name,
-    ":email" => $email,
-    ":username" => $username,
-    ":password" => $hashedPassword
-]);
+if ($_SERVER["REQUEST_METHOD"] === "POST"){
+  $tokenVar1 = $_POST['token'] ?? "";
+  $tokenVar2 = $_SESSION['token'] ?? "";
+  $tokenCheck = hash_equals($tokenVar1, $tokenVar2);
+  
+  if($connectionSuccess){
+    if (!empty($_POST["website"])){
+      header("Location: http://localhost/WDV341/MyLibrary/login.php");
+      // header("Location: http://www.austinnewland.org/wdv341/login.php");
+      die();
+    } else if (!$tokenCheck){
+      header("Location: http://localhost/WDV341/MyLibrary/signup.php");
+      // header("Location: http://www.austinnewland.org/wdv341/signup.php");
+      die();
+    } else {
+      try {
+      // duplication validation
+        $dupEmailCheck = $pdo->prepare("SELECT COUNT(*) FROM users WHERE email = :email");
+        $dupUsernameCheck = $pdo->prepare("SELECT COUNT(*) FROM users WHERE username = :username");
+        $dupEmailCheck->execute([":email" => $email]);
+        $dupUsernameCheck->execute([":username" => $username]);
+      if (strlen($username) > 20){
+        $message = "Username must be 20 characters or fewer.";
+      } else if ($email === ""){
+        $message = "Please enter your email address.";
+      } else if(!filter_var($email, FILTER_VALIDATE_EMAIL)){
+        $message = "Please enter a valid email address.";
+      } else if($name === ""){
+        $message = "Please enter your name.";
+      } else if(!preg_match('/^[\p{L}\-\' ]+$/u', $name)){
+        $message = "Name can only contain letters, spaces, hyphens, and apostrophes.";
+      } else if($pwd === ""){
+        $message = "Please enter a password.";
+      } else if(strlen($pwd) >= 8 && strlen($pwd) <= 12){
+        $message = "Password must be between 8 and 12 characters.";
+      } else if($dupEmailCheck->fetchColumn() > 0){
+        $message = "That email already exists.";
+      } else if($dupUsernameCheck->fetchColumn() > 0 ){
+        $message = "That username already exists.";
+      } else {
+        $hashedPassword = password_hash($pwd, PASSWORD_DEFAULT);
+        $signupSQL = "INSERT INTO users (name, email, username, password) VALUES ( :name, :email, :username, :password)";
 
-if($connectionSuccess){
-  if (!empty($_POST["website"])) {
-    die('<div class="textbox"><h3>Spam submission detected.</h3></div>');
-  }
+        $stmt = $pdo->prepare($signupSQL);
+        $stmt->execute([
+          ":name" => $name,
+          ":email" => $email,
+          ":username" => $username,
+          ":password" => $hashedPassword
+        ]);
 
-  if (isset($_POST['signupForm'])) {
-    header("Location: http://localhost/WDV341/MyLibrary/login.php");
-    // header("Location: http://www.austinnewland.org/wdv341/login.php");
-    exit;
+        header("Location: http://localhost/WDV341/MyLibrary/login.php");
+          // header("Location: http://www.austinnewland.org/wdv341/login.php");
+          exit;
+          }
+        } catch(Exception $e){
+          error_log($e->getMessage());
+           $message = "Unable to submit signup form.";
     }
   }
+  }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -72,9 +112,15 @@ if($connectionSuccess){
       <input type="text" name="username" id="username" placeholder="Enter your username..." required>
 
       <label for="pwd">Password</label>
-      <p>Password cannot exceed 12 characters.</p>
+      <p>Password must be between 8 and 12 characters.</p>
       <input type="password" name="pwd" id="pwd" placeholder="Enter your password..." required>
 
+      <div style="display:none;">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website">
+      </div>
+
+      <div><?= htmlspecialchars($message) ?></div>
       <button type="submit" id="signupBtn" name="signupForm">Signup</button>
 
       <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">

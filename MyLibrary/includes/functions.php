@@ -1,9 +1,11 @@
 <?php 
-$username = trim($_POST["username"] ?? "");
-$pwd = $_POST["pwd"] ?? "";
+// $username = trim($_POST["username"] ?? "");
+// $pwd = $_POST["pwd"] ?? "";
 
 // login function
-function authenticate($pdo, $username, $pwd, $connectionSuccess){
+function authenticate($pdo, $connectionSuccess){
+  $username = trim($_POST["username"] ?? "");
+  $pwd = $_POST["pwd"] ?? "";  
   $errors = [];   
   if(isset($_POST['loginForm'])){
     if (!isset($_POST["token"]) || !isset($_SESSION["token"]) || !hash_equals($_SESSION["token"], $_POST["token"])){ 

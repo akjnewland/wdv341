@@ -7,7 +7,7 @@ if (empty($_SESSION["token"])) {
 
 require_once("./includes/dbConnect-local.php"); 
 require("./includes/functions.php");
-$errors = authenticate($pdo, $username, $pwd, $connectionSuccess);
+$errors = authenticate($pdo, $connectionSuccess);
 ?>
 <!DOCTYPE html>
 <html lang="en">

@@ -11,7 +11,6 @@ $errors = authenticate($pdo, $username, $pwd, $connectionSuccess);
 ?>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,37 +27,39 @@ $errors = authenticate($pdo, $username, $pwd, $connectionSuccess);
     </div>
   </header>
 
-  <div class="center-box">
-    <form action="" method="POST"> <!-- self-posting -->
-      <h2>Login to your MyLibrary Account to see your Collection</h2>
-      <label for="username">Username</label>
-      <input type="text" name="username" id="username" placeholder="Enter your username..." required>
+  <main>
+    <div class="center-box">
+      <form action="" method="POST"> <!-- self-posting -->
+        <h2>Login to your MyLibrary Account to see your Collection</h2>
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" placeholder="Enter your username..." required>
 
-      <label for="pwd">Password</label>
-      <input type="password" name="pwd" id="pwd" placeholder="Enter your password..." required>
+        <label for="pwd">Password</label>
+        <input type="password" name="pwd" id="pwd" placeholder="Enter your password..." required>
 
-      <button type="submit" id="loginBtn" name="loginForm">Login</button>
+        <button type="submit" id="loginBtn" name="loginForm">Login</button>
 
-      <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
-    </form>
+        <input type="hidden" name="token" value="<?= $_SESSION['token'] ?>">
+      </form>
 
-    <hr>
+      <hr>
 
-    <div class="signup-box">
-      <h3>Don't have an account yet? Sign up here.</h3>
-      <a href="signup.php" id="signupRedirect">Sign Up</a>
-    </div> <!-- signup closer -->
+      <div class="signup-box">
+        <h3>Don't have an account yet? Sign up here.</h3>
+        <a href="signup.php" id="signupRedirect">Sign Up</a>
+      </div> <!-- signup closer -->
 
-    <?php 
-      if (!empty($errors)){
-        echo '<div class="errors-box">';
-        foreach($errors as $error){
-        echo '<p>' . htmlspecialchars($error) . '</p>';
-      }
-       echo '</div>';
-      }
-    ?>
-  </div> <!-- center-box closer -->
+      <?php 
+        if (!empty($errors)){
+          echo '<div class="errors-box">';
+          foreach($errors as $error){
+          echo '<p>' . htmlspecialchars($error) . '</p>';
+        }
+        echo '</div>';
+        }
+      ?>
+    </div> <!-- center-box closer -->
+  </main>
 
   <footer>
     <p>© YYYY Austin Newland. All Rights Reserved.</p>

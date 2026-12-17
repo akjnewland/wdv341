@@ -5,18 +5,21 @@ require_once("includes/dbConnect-local.php");
 require("includes/functions.php");
 require("classes/Book.php");
 
-if (isset($_SESSION["user"])){
+if (!isset($_SESSION["user"])){
   header("Location: http://localhost/WDV341/MyLibrary/login.php");
   // header("Location: http://www.austinnewland.org/wdv341/login.php");
   exit;
 }
+
+$message = $_SESSION['flash'] ?? "";
+unset($_SESSION['flash']); 
 
 $title = trim($_POST['bookTitle'] ?? "");
 $author = trim($_POST['bookAuthor'] ?? "");
 $genre = trim($_POST['bookGenre'] ?? "");
 $publication_year = trim($_POST['publication_year'] ?? "");
 $notes = trim($_POST['bookNotes'] ?? "");
-$message = "";
+
 
 $book = new Book();
 $book->title = $title;
@@ -27,14 +30,42 @@ $book->notes = $notes;
 $book->user_id = $_SESSION['user']['id'];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST"){
-  $book->addBook($pdo);
+$formAction = $_POST['formAction'] ?? "";
+$bookId = filter_var($_POST['bookId'] ?? "", FILTER_VALIDATE_INT);
+$result = "Invalid request.";
+
+switch($formAction){
+  case "add":
+    $result = $book->addBook($pdo);
+    break;
+  case "update":
+    if ($bookId === false || $bookId < 1){
+      $result = "Invalid request.";
+      break;
+    }
+      $book->id = $bookId;
+      $result = $book->updateBook($pdo);
+      break;
+  case "delete":
+    if ($bookId === false || $bookId < 1){
+      $result = "Invalid request.";
+      break;
+    }
+      $book->id = $bookId;
+      $result = $book->deleteBook($pdo);
+      break;
+    default:
+      $result = "Invalid request.";
+  }
+  
+  if($result !== ""){
+    $_SESSION['flash']= $result;  
+    header("Location: collection.php");
+    exit();
+  }
 }
 
-// same pattern for update
-
-//pass id into deleteBook function
-// $book->deleteBook(id);
-
+$rows = $book->retrieveBooks($pdo, $book->user_id);
 
 ?>
 <!DOCTYPE html>
@@ -44,6 +75,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MyLibrary Collection</title>
   <link rel="stylesheet" href="styles/collection-stylesheet.css">
+  <script>
+    const booksArray = <?= json_encode($rows, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+  </script>
   <script src="scripts/script.js" defer></script>
 </head>
 <body>
@@ -52,40 +86,58 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
     <div class="header-contents">
       <div>
         <button class="bookBtns" id="addBookBtn">Add Book</button>
-        <button class="bookBtns" id="removeBookBtn">Remove Book</button>
       </div>
       <div>
       <h1>MyLibrary</h1>
       </div>
       <div>
       <!-- Name of user logged in -->
-      <?= htmlspecialchars($_SESSION['user']['name'] ?? "")  ?>
+      <?= htmlspecialchars($_SESSION['user']['username'] ?? "")  ?>
       <a href="includes/helpers.php" id="logoutRedirect" name="logoutBtn">Logout</a>
       </div>
     </div>
+    <?php 
+    if($message !== "") {
+      echo '<div id="errs-note"><span id="topErrs">' . htmlspecialchars($message) . '</span></div>';
+    }
+    ?>
   </header>
   <main>
-  <div id="collection-display"></div>
+  <div id="collection-display">
+    <?php 
+    if (empty ($rows)){
+      for ($i = 0; $i <5; $i++){
+        echo '<div class="emptySpines"></div>';
+      }
+    } else {
+      foreach($rows as $row){
+        echo '<div class="titledSpines" data-id="' . htmlspecialchars($row['id'] ?? '') .'" >
+        '. htmlspecialchars($row['title']) . '</div>';
+      }
+    }
+    
+    ?>
+    <div id="shelf"></div>
+  </div>
 
   <!-- Book Dialog Box -->
-  <div class="addBookDialog">
-    <form class="newBookForm" id="newBookForm" action="" method="POST">
+  <div class="bookDialog">
+    <form class="bookForm" id="bookForm" action="" method="POST">
       <div class="leftVLine"></div>
       <div class="leftVLine2"></div>
       <div class="leftVLine3"></div>
       <div class="leftPage">
-      <label for="bookTitle">Title</label>
-      <input type="text" name="bookTitle" id="bookTitle" required>
-      
+        <label for="bookTitle">Title</label>
+        <input type="text" name="bookTitle" id="bookTitle" required>
 
-      <label for="bookAuthor">Author</label>
-      <input type="text" name="bookAuthor" id="bookAuthor">
+        <label for="bookAuthor">Author</label>
+        <input type="text" name="bookAuthor" id="bookAuthor">
 
-      <label for="bookGenre">Genre</label>
-      <input type="text" name="bookGenre" id="bookGenre">
+        <label for="bookGenre">Genre</label>
+        <input type="text" name="bookGenre" id="bookGenre">
 
-      <label for="publication_year">Publication Year</label>
-      <input type="number" name="publication_year" id="publication_year" min="1000" max="<?=date('Y')?>" step="1">
+        <label for="publication_year">Publication Year</label>
+        <input type="number" name="publication_year" id="publication_year" min="1000" max="<?=date('Y')?>" step="1">
       </div>
 
       <div class="vLine"></div>
@@ -94,10 +146,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         <div>
           <label for="bookNotes">Notes</label>
           <textarea name="bookNotes" id="bookNotes" rows="16"></textarea>
+          <input type="hidden" name="bookId" id="bookId">
+          <input type="hidden" name="formAction" id="formAction" value="add">
         </div>
       
         <div class="saveBtnPosition">
-          <span class="errs"><?php if($message !== ""){echo $message;}?></span>
+          <span id="insideErrs"><?php if($message !== ""){echo htmlspecialchars($message);}?></span>
+          <button type="button" id="deleteBookBtn">Delete Book</button>
+          <button type="button" id="editBookBtn">Edit</button>
           <button type="submit" id="saveNewBookBtn">Save</button>
         </div>
         <button type="button" id="closeDialogBtn">X</button>

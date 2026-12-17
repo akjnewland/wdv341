@@ -1,13 +1,13 @@
 <?php 
 session_start();
 
-require_once("includes/dbConnect-local.php"); 
+require_once("includes/dbConnect.php"); 
 require("includes/functions.php");
 require("classes/Book.php");
 
 if (!isset($_SESSION["user"])){
-  header("Location: http://localhost/WDV341/MyLibrary/login.php");
-  // header("Location: http://www.austinnewland.org/wdv341/login.php");
+  // header("Location: http://localhost/WDV341/MyLibrary/login.php");
+  header("Location: http://www.austinnewland.org/wdv341/MyLibrary/login.php");
   exit;
 }
 
@@ -62,8 +62,8 @@ switch($formAction){
     $_SESSION['flash']= $result;  
   }
 
-  header("Location: collection.php");
-  // header("Location: http://www.austinnewland.org/wdv341/collection.php");
+  // header("Location: collection.php");
+  header("Location: http://www.austinnewland.org/wdv341/MyLibrary/collection.php");
     exit();
 }
 
@@ -96,6 +96,7 @@ $rows = $book->retrieveBooks($pdo, $book->user_id);
       <!-- Name of user logged in -->
       <?= htmlspecialchars($_SESSION['user']['username'] ?? "")  ?>
       <a href="includes/helpers.php" id="logoutRedirect" name="logoutBtn">Logout</a>
+      <!-- <a href="http://www.austinnewland.org/wdv341/includes/helpers.php" id="logoutRedirect" name="logoutBtn">Logout</a> -->
       </div>
     </div>
     <?php 
@@ -106,7 +107,7 @@ $rows = $book->retrieveBooks($pdo, $book->user_id);
   </header>
   <main>
   <div id="collection-display">
-    <div class="bookends" id="book-end-l"><img src="styles/images/statue.png" alt="statue man"></div>
+    <div class="bookends" id="bookend-l"><img src="styles/images/statue.png" alt="statue man"></div>
     <?php 
     if (empty ($rows)){
       for ($i = 0; $i <5; $i++){
@@ -120,7 +121,7 @@ $rows = $book->retrieveBooks($pdo, $book->user_id);
     }
     
     ?>
-    <div class="bookends" id="book-end-r"></div>
+    <div class="bookends" id="bookend-r"><img src="styles/images/classical.png" alt="maybe the mona lisa"></div>
     <div id="shelf"></div>
   </div>
 
@@ -170,7 +171,7 @@ $rows = $book->retrieveBooks($pdo, $book->user_id);
 
   </main>
   <footer>
-    <p>© YYYY Austin Newland. All Rights Reserved.</p>
+    <p>© <?= date("Y") ?> Austin Newland. All Rights Reserved.</p>
   </footer>
 </body>
 </html>

@@ -75,6 +75,7 @@
           echo '<div class="alerts"><h2>No Events Found</h2></div>';
         } else { 
           $columnNames = [
+            "id" => 1,
             "name" => "Name",
             "description" => "Event Description",
             "presenter" => "Event Host",
@@ -94,7 +95,7 @@
             foreach($columnNames as $cols => $label) {
               echo "<td>" . htmlspecialchars($row[$cols]) . "</td>";
             }
-            echo '<td><button type="button" class="deleteBtns">X</button></td>';
+            echo '<td><button type="button" class="deleteBtns" data-id="' . htmlspecialchars($row["id"]) . '">X</button></td>';
             echo "</tr>";
           }
           echo "</table>";

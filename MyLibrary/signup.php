@@ -6,7 +6,7 @@ if (empty($_SESSION["token"])) {
   }
 
 require_once("includes/dbConnect.php");
-require("includes/")
+require("includes/functions.php");
 
 
 $name = trim($_POST['name'] ?? "");
@@ -93,8 +93,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
 <body>
   <div class="bg-blur"></div>
   <header>
-    <div class="header-text">
-      <h1>MyLibrary</h1>
+    <div class="header-contents">
+      <div>
+        <h1>MyLibrary</h1>
+      </div>
     </div>
   </header>
 

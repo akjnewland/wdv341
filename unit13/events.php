@@ -1,5 +1,5 @@
 <?php
-  require_once("includes/dbConnect-local.php");
+  require_once("includes/dbConnect.php");
 ?>
 <!DOCTYPE html>
 <html lang="en">

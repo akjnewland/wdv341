@@ -29,6 +29,7 @@
   <li><a href="unit9/selectOneEvent.php">9-2 Create selectOneEvent.php</li>
   <li><a href="unit10/deliverEventObject.php">10-1 Deliver Event Object</li>
   <li><a href="unit11/eventInputForm.php">11-1 Input Form Events and INSERT into database</li>
+  <li><a href="unit13/events.php">13-1 Create DELETE Functionality</li>
 </ul>
 
 <h3>Final Project: MyLibrary</h3>

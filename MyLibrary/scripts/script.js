@@ -96,16 +96,4 @@ if(closeDialogBtn) {
   modalMode("add");
 })};
 
-// Date
-function updateCurrYear() {
-  if(!footerP) return;
-
-  const footerYear = document.querySelector('footer p');
-  const d = new Date();
-  const dateStr = footerYear.textContent;
-  let currYear = dateStr.replace('YYYY', d.getFullYear())
-  footerYear.textContent = currYear;
-}
-
 modalMode("add");
-updateCurrYear();

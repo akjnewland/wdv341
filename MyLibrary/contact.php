@@ -198,7 +198,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         <input type="email" name="contactEmail" id="contactEmail" placeholder="Enter your email address..." required>
 
         <label for="contactMsg">Message</label>
-          <textarea name="contactMsg" id="contactMsg" max-length="200"></textarea>
+          <textarea name="contactMsg" id="contactMsg" max-length="200" required></textarea>
 
         <div style="display:none;">
           <label for="website">Website</label>
@@ -213,7 +213,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
       <hr>
 
       <div class="signup-box">
-      <h3>Back to Login Page.</h3>
+      <h3>Back to Login Page</h3>
       <!-- <a href="login.php" id="loginRedirect">Login</a> -->
       <a href="http://www.austinnewland.org/wdv341/MyLibrary/login.php" id="backToLoginRedirect">Login</a>
     </div> <!-- signup closer -->

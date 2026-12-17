@@ -60,9 +60,11 @@ switch($formAction){
   
   if($result !== ""){
     $_SESSION['flash']= $result;  
-    header("Location: collection.php");
-    exit();
   }
+
+  header("Location: collection.php");
+  // header("Location: http://www.austinnewland.org/wdv341/collection.php");
+    exit();
 }
 
 $rows = $book->retrieveBooks($pdo, $book->user_id);
@@ -104,6 +106,7 @@ $rows = $book->retrieveBooks($pdo, $book->user_id);
   </header>
   <main>
   <div id="collection-display">
+    <div class="bookends" id="book-end-l"><img src="styles/images/statue.png" alt="statue man"></div>
     <?php 
     if (empty ($rows)){
       for ($i = 0; $i <5; $i++){
@@ -117,6 +120,7 @@ $rows = $book->retrieveBooks($pdo, $book->user_id);
     }
     
     ?>
+    <div class="bookends" id="book-end-r"></div>
     <div id="shelf"></div>
   </div>
 

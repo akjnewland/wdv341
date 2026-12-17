@@ -28,9 +28,11 @@ header {
   background: #774E37 url(images/woodgrain.webp) center / cover no-repeat;
 }
 
-.header-text {
+.header-contents {
   background-color: #000000a4;
   padding:1em;
+  display:flex;
+  justify-content: space-between;
 }
 
 .center-box {
@@ -101,6 +103,17 @@ input[type=date] {
   width:40%;
   text-align: center;
   align-self: center;
+}
+#contactRedirect {
+  border-radius:12px;
+  background-color: #18453b;
+  font-size:1em;
+  font-weight: bold;
+  padding:0.5em;
+  text-align: center;
+  color:black;
+  text-decoration: none;
+  border:2px outset #817f84;
 }
 
 #signupBtn {

@@ -22,8 +22,13 @@ $errors = authenticate($pdo, $connectionSuccess);
 <body>
   <div class="bg-blur"></div>
   <header>
-    <div class="header-text">
+    <div class="header-contents">
+      <div>
       <h1>MyLibrary</h1>
+    </div>
+    <div>
+      <a href="http://www.austinnewland.org/wdv341/MyLibrary/contact.php" id="contactRedirect" name="contactBtn">Contact Us</a>
+    </div>
     </div>
   </header>
 

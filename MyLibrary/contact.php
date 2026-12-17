@@ -68,9 +68,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $message .= 'We will reply to this email: ' . $contactEmail . '. ';
     $message .= 'Happy reading!';
 
-  require 'PHPMailer/src/Exception.php';
-  require 'PHPMailer/src/PHPMailer.php';
-  require 'PHPMailer/src/SMTP.php';
+  require __DIR__ . '/PHPMailer/src/Exception.php';
+  require __DIR__ .  '/PHPMailer/src/PHPMailer.php';
+  require __DIR__ . '/PHPMailer/src/SMTP.php';
 
   $mail = new PHPMailer(true);
 
@@ -124,10 +124,10 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $mail->isSMTP(); // Use SMTP to send.
     $mail->Host = 'smtp.gmail.com'; // Heartland web server.
     $mail->SMTPAuth = true; // Enable SMTP authentication.
-    $mail->Username = 'newland.austink@gmail.com'// Your full Gmail address.
+    $mail->Username = 'newland.austink@gmail.com';// Your full Gmail address.
     $mail->Password = $gmailKey; // Your 16-character App Password.
     $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS; // Enable TLS encryption.
-    $mail->Port = 465; // TCP port for TLS.
+    $mail->Port = 587; // TCP port for TLS.
 
     // Recipients
     $mail->setFrom('newland.austink@gmail.com', 'Austin N'); // Sender's email and name.
@@ -157,7 +157,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $mail->send();
   
     } catch (Exception $e) {
-      $message = 'Message could not be sent.';
+      $message = 'Message could not be sent.' . $e->getMessage();
       error_log($e->getMessage());
     }
   }
@@ -170,19 +170,19 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MyLibrary | Contact Us</title>
-  <link rel="stylesheet" href="styles/stylesheet.css" type="text/css">
+  <link rel="stylesheet" href="styles/contact-stylesheet.css" type="text/css">
   <script src="scripts/script.js" defer></script>
 </head>
 
 <body>
   <div class="bg-blur"></div>
   <header>
-    <div class="header-text">
+    <div class="header-contents">
       <h1>MyLibrary</h1>
     </div>
     <?php 
     if($message !== "") {
-      echo '<div id="errs-note"><span id="topErrs">' . htmlspecialchars($message) . '</span></div>';
+      echo '<div id="contact-errs-note"><span id="contactErrs">' . htmlspecialchars($message) . '</span></div>';
     }
     ?>
   </header>

@@ -5,7 +5,8 @@ if (empty($_SESSION["token"])) {
     $_SESSION["token"] = bin2hex(random_bytes(32));
   }
 
-require_once("includes/dbConnect-local.php");
+require_once("includes/dbConnect.php");
+require("includes/")
 
 
 $name = trim($_POST['name'] ?? "");
@@ -22,12 +23,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
   
   if($connectionSuccess){
     if (!empty($_POST["website"])){
-      header("Location: http://localhost/WDV341/MyLibrary/login.php");
-      // header("Location: http://www.austinnewland.org/wdv341/login.php");
+      // header("Location: http://localhost/WDV341/MyLibrary/login.php");
+      header("Location: http://www.austinnewland.org/wdv341/MyLibrary/login.php");
       die();
     } else if (!$tokenCheck){
-      header("Location: http://localhost/WDV341/MyLibrary/signup.php");
-      // header("Location: http://www.austinnewland.org/wdv341/signup.php");
+      // header("Location: http://localhost/WDV341/MyLibrary/signup.php");
+      header("Location: http://www.austinnewland.org/wdv341/MyLibrary/signup.php");
       die();
     } else {
       try {
@@ -48,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
         $message = "Name can only contain letters, spaces, hyphens, and apostrophes.";
       } else if($pwd === ""){
         $message = "Please enter a password.";
-      } else if(strlen($pwd) >= 8 && strlen($pwd) <= 12){
+      } else if(strlen($pwd) < 8 || strlen($pwd) > 12){
         $message = "Password must be between 8 and 12 characters.";
       } else if($dupEmailCheck->fetchColumn() > 0){
         $message = "That email already exists.";
@@ -66,8 +67,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
           ":password" => $hashedPassword
         ]);
 
-        header("Location: http://localhost/WDV341/MyLibrary/login.php");
-          // header("Location: http://www.austinnewland.org/wdv341/login.php");
+        // header("Location: http://localhost/WDV341/MyLibrary/login.php");
+          header("Location: http://www.austinnewland.org/wdv341/MyLibrary/login.php");
           exit;
           }
         } catch(Exception $e){
@@ -130,12 +131,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST"){
 
     <div class="signup-box">
       <h3>Already have an account? Login here.</h3>
-      <a href="login.php" id="loginRedirect">Login</a>
+      <!-- <a href="login.php" id="loginRedirect">Login</a> -->
+      <a href="http://www.austinnewland.org/wdv341/MyLibrary/login.php" id="loginRedirect">Login</a>
     </div> <!-- signup closer -->
   </div> <!-- center-box closer -->
 
   <footer>
-    <p>© YYYY Austin Newland. All Rights Reserved.</p> <!-- use PHP to update the year -->
+    <p>© <?= date("Y") ?>Austin Newland. All Rights Reserved.</p>
   </footer>
 </body>
 

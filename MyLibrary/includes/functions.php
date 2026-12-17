@@ -11,8 +11,8 @@ function authenticate($pdo, $connectionSuccess){
     if (!isset($_POST["token"]) || !isset($_SESSION["token"]) || !hash_equals($_SESSION["token"], $_POST["token"])){ 
     unset($_SESSION["token"]);
       $_SESSION["token"] = bin2hex(random_bytes(32));
-      header("Location: http://localhost/WDV341/MyLibrary/login.php");
-    // header("Location: http://www.austinnewland.org/wdv341/login.php");
+      // header("Location: http://localhost/WDV341/MyLibrary/login.php");
+    header("Location: http://www.austinnewland.org/wdv341/MyLibrary/login.php");
       exit();
     }    
         
@@ -44,8 +44,8 @@ function authenticate($pdo, $connectionSuccess){
           if($user && password_verify($pwd, $user["password"])){
             session_regenerate_id(true);
             $_SESSION["user"] = $user;
-            header("Location: http://localhost/WDV341/MyLibrary/collection.php");
-            // header("Location: http://www.austinnewland.org/wdv341/collection.php");
+            // header("Location: http://localhost/WDV341/MyLibrary/collection.php");
+            header("Location: http://www.austinnewland.org/wdv341/MyLibrary/collection.php");
             exit;
           } else {
             $errors[] = "Invalid username or password.";
@@ -75,7 +75,8 @@ if (ini_get("session.use_cookies")) {
 }
 
 session_destroy();
-header("Location: http://localhost/WDV341/MyLibrary/login.php");
+// header("Location: http://localhost/WDV341/MyLibrary/login.php");
+header("Location: http://www.austinnewland.org/wdv341/MyLibrary/login.php");
 exit();
 }
 ?>

@@ -5,7 +5,7 @@ if (empty($_SESSION["token"])) {
   $_SESSION["token"] = bin2hex(random_bytes(32));
 }
 
-require_once("./includes/dbConnect-local.php"); 
+require_once("./includes/dbConnect.php"); 
 require("./includes/functions.php");
 $errors = authenticate($pdo, $connectionSuccess);
 ?>
@@ -46,7 +46,8 @@ $errors = authenticate($pdo, $connectionSuccess);
 
       <div class="signup-box">
         <h3>Don't have an account yet? Sign up here.</h3>
-        <a href="signup.php" id="signupRedirect">Sign Up</a>
+        <!-- <a href="signup.php" id="signupRedirect">Sign Up</a> -->
+        <a href="http://www.austinnewland.org/wdv341/MyLibrary/signup.php" id="signupRedirect">Sign Up</a>
       </div> <!-- signup closer -->
 
       <?php 
@@ -62,7 +63,7 @@ $errors = authenticate($pdo, $connectionSuccess);
   </main>
 
   <footer>
-    <p>© YYYY Austin Newland. All Rights Reserved.</p>
+    <p>© <?= date("Y") ?> Austin Newland. All Rights Reserved.</p>
   </footer>
 </body>
 

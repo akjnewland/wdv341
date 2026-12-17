@@ -34,8 +34,6 @@
 <h3>Final Project: MyLibrary</h3>
 <ul>
   <li><a href="MyLibrary/login.php">MyLibrary Login</a></li>
-  <li><a href="MyLibrary/signup.php">MyLibrary Signup</a></li>
-  <li><a href="MyLibrary/collection.php">MyLibrary Collection</a></li>
 </ul>
 <p><a href="phpinfo.php">PHP Info</a></p>
 </body>
